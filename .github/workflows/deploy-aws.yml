@@ -1,0 +1,30 @@
+# Manual, opt-in deployment. Does nothing until YOU configure the repository variables/secrets below
+# (see docs/DEPLOYMENT_AWS.md). No credentials are stored in this repository: it uses GitHub OIDC.
+name: Deploy backend image to AWS ECR
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  push-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+        run: |
+          docker build -t "$REGISTRY/$REPOSITORY:${GITHUB_SHA}" -t "$REGISTRY/$REPOSITORY:latest" ./backend
+          docker push "$REGISTRY/$REPOSITORY:${GITHUB_SHA}"
+          docker push "$REGISTRY/$REPOSITORY:latest"

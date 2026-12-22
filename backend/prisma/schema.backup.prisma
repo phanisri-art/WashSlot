@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum MachineStatus {
+  AVAILABLE
+  IN_USE
+  MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum WaitlistStatus {
+  WAITING
+  PROMOTED
+  LEFT
+  EXPIRED
+}
+
+enum NotificationType {
+  BOOKING_CONFIRMED
+  BOOKING_CANCELLED
+  SLOT_AVAILABLE
+  WAITLIST_PROMOTED
+  REMINDER
+  NO_SHOW
+}
+
+model User {
+  id            String          @id @default(uuid())
+  email         String          @unique
+  name          String
+  roomNumber    String?
+  passwordHash  String
+  refreshHash   String?
+  role          Role            @default(STUDENT)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  bookings      Booking[]
+  waitlist      WaitlistEntry[]
+  notifications Notification[]
+  deviceTokens  DeviceToken[]
+}
+
+model DeviceToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Machine {
+  id          String              @id @default(uuid())
+  name        String              @unique
+  location    String?
+  status      MachineStatus       @default(AVAILABLE)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  bookings    Booking[]
+  waitlist    WaitlistEntry[]
+  maintenance MaintenanceRecord[]
+}
+
+// Booking is the single source of truth for slot occupancy.
+// Slots are computed from config; a slot is taken iff an active booking exists.
+// DB guarantees (GiST exclusion constraints) live in post_constraints.sql.
+model Booking {
+  id          String        @id @default(uuid())
+  userId      String
+  machineId   String
+  startsAt    DateTime
+  endsAt      DateTime
+  status      BookingStatus @default(CONFIRMED)
+  checkedInAt DateTime?
+  cancelledAt DateTime?
+  reminderSentAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  user        User          @relation(fields: [userId], references: [id])
+  machine     Machine       @relation(fields: [machineId], references: [id])
+
+  @@index([machineId, startsAt])
+  @@index([userId, startsAt])
+  @@index([status, startsAt])
+}
+
+model WaitlistEntry {
+  id        String         @id @default(uuid())
+  userId    String
+  machineId String
+  startsAt  DateTime
+  status    WaitlistStatus @default(WAITING)
+  createdAt DateTime       @default(now())
+  user      User           @relation(fields: [userId], references: [id])
+  machine   Machine        @relation(fields: [machineId], references: [id])
+
+  @@index([machineId, startsAt, status, createdAt])
+}
+
+model MaintenanceRecord {
+  id        String    @id @default(uuid())
+  machineId String
+  reason    String
+  startsAt  DateTime  @default(now())
+  endsAt    DateTime?
+  createdAt DateTime  @default(now())
+  machine   Machine   @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([machineId, startsAt])
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}

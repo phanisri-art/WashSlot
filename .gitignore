@@ -1,27 +1,11 @@
-# Dependencies
 node_modules/
-
-# Environment variables
+dist/
+.next/
+.expo/
+coverage/
 .env
 .env.*
 !.env.example
-
-# Build output
-dist/
-build/
-.next/
-.expo/
-
-# Logs
 *.log
-
-# OS files
+*.tsbuildinfo
 .DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Temporary files
-*.tmp
