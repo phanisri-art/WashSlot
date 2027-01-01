@@ -88,10 +88,14 @@ export default function DashboardPage() {
 
     if (!savedToken) {
       window.location.href = "/login";
+      setLoading(false);
       return;
     }
 
-    setToken(savedToken);
+    // Keep a non-null token for use inside async functions.
+    const accessToken: string = savedToken;
+
+    setToken(accessToken);
 
     if (savedUser) {
       try {
@@ -105,8 +109,8 @@ export default function DashboardPage() {
     async function loadDashboard() {
       try {
         const [machineData, bookingData] = await Promise.all([
-          getMachines(savedToken),
-          getUpcomingBookings(savedToken),
+          getMachines(accessToken),
+          getUpcomingBookings(accessToken),
         ]);
 
         const machineList = extractArray<Machine>(machineData);
@@ -196,6 +200,7 @@ export default function DashboardPage() {
     try {
       await cancelBooking(token, bookingId);
       setMessage("Booking cancelled successfully.");
+
       await refreshBookings();
 
       const data = await getMachineAvailability(
@@ -203,6 +208,7 @@ export default function DashboardPage() {
         selectedMachine,
         selectedDate
       );
+
       setSlots(extractArray<Slot>(data?.slots ?? data));
     } catch (err: any) {
       setError(err.message || "Unable to cancel booking.");
