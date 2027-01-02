@@ -1,101 +1,111 @@
-import Image from "next/image";
+
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-blue-100 flex items-center justify-center px-5 py-10">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <div className="w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+        {/* Header */}
+        <header className="bg-indigo-700 text-white px-8 py-5 flex justify-between items-center">
+          <h2 className="text-2xl font-bold">
+            🧺 WashSlot
+          </h2>
+          <span className="text-sm text-indigo-100">
+            Student Portal
+          </span>
+        </header>
+
+        {/* Main content */}
+        <section className="text-center px-7 py-16 sm:px-14">
+
+          <div className="text-7xl mb-6">
+            🧺
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-5">
+            Welcome to{" "}
+            <span className="text-indigo-600">
+              WashSlot
+            </span>
+          </h1>
+
+          <p className="text-lg text-gray-600 mb-4">
+            Smart Hostel Laundry Slot Booking System
+          </p>
+
+          <p className="text-gray-500 leading-7 max-w-xl mx-auto mb-10">
+            No more waiting in laundry queues! Select your
+            preferred washing machine, check available time
+            slots, and book your laundry conveniently online.
+          </p>
+
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+            <Link
+              href="/login"
+              className="bg-indigo-600 text-white px-9 py-4 rounded-xl font-semibold text-lg shadow-md hover:bg-indigo-700 transition"
+            >
+              Student Login
+            </Link>
+
+            <Link
+              href="/register"
+              className="border-2 border-indigo-600 text-indigo-700 px-9 py-4 rounded-xl font-semibold text-lg hover:bg-indigo-50 transition"
+            >
+              New Student? Register
+            </Link>
+
+          </div>
+
+          {/* Features */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-14 text-center">
+
+            <div className="bg-indigo-50 rounded-xl p-5">
+              <div className="text-3xl mb-2">🕒</div>
+              <h3 className="font-semibold text-gray-800">
+                Easy Booking
+              </h3>
+              <p className="text-sm text-gray-500 mt-2">
+                Choose your preferred time slot.
+              </p>
+            </div>
+
+            <div className="bg-indigo-50 rounded-xl p-5">
+              <div className="text-3xl mb-2">🫧</div>
+              <h3 className="font-semibold text-gray-800">
+                Check Availability
+              </h3>
+              <p className="text-sm text-gray-500 mt-2">
+                View available washing machines.
+              </p>
+            </div>
+
+            <div className="bg-indigo-50 rounded-xl p-5">
+              <div className="text-3xl mb-2">📱</div>
+              <h3 className="font-semibold text-gray-800">
+                Easy Management
+              </h3>
+              <p className="text-sm text-gray-500 mt-2">
+                Manage or cancel your bookings.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* Footer */}
+        <footer className="bg-gray-50 border-t text-center px-5 py-5">
+          <p className="text-sm text-gray-500">
+            © 2027 WashSlot | Making Hostel Laundry Simple
+          </p>
+        </footer>
+
+      </div>
+
+    </main>
   );
 }
